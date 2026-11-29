@@ -1,4 +1,13 @@
 .mapWrapper {
+  --control-bg: oklch(0.2 0.008 250 / 0.94);
+  --control-bg-hover: oklch(0.26 0.008 250 / 0.96);
+  --control-item-hover: oklch(1 0 0 / 0.07);
+  --control-border: oklch(1 0 0 / 0.1);
+  --control-fg: oklch(0.92 0 0);
+  --control-fg-muted: oklch(0.66 0.01 250);
+  --control-fg-disabled: oklch(0.5 0 0);
+  --control-accent: oklch(0.72 0.15 252);
+  --control-shadow: 0 0 0 1px var(--control-border), 0 1px 8px rgba(0, 0, 0, 0.45);
   position: relative;
   height: 100%;
   width: 100%;
@@ -9,14 +18,29 @@
   width: 100%;
 }
 
-.layerSelector {
+.mapControls {
   position: absolute;
   top: 108px;
   left: 10px;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
 }
 
-.layerButton {
+.mapControls > * {
+  pointer-events: auto;
+}
+
+.layerSelector {
+  position: relative;
+  z-index: 1;
+}
+
+.layerButton,
+.locateButton,
+.followButton {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,53 +49,33 @@
   padding: 0;
   border: none;
   border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  background: var(--control-bg);
+  box-shadow: var(--control-shadow);
   cursor: pointer;
-  color: #333;
-}
-
-.layerButton:hover {
-  background: #f4f4f4;
-}
-
-.locateButton {
-  position: absolute;
-  top: 146px;
-  left: 10px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-  color: #333;
+  color: var(--control-fg);
   transition:
     color 150ms ease,
     background-color 150ms ease;
 }
 
-.locateButton:hover {
-  background: #f4f4f4;
+.layerButton:hover,
+.layerButton[aria-expanded="true"],
+.locateButton:hover,
+.followButton:hover {
+  background: var(--control-bg-hover);
 }
 
 .locateButton[data-status="active"] {
-  color: #1a73e8;
+  color: var(--control-accent);
 }
 
 .locateButton[data-status="locating"] {
-  color: #1a73e8;
+  color: var(--control-accent);
   animation: locatePulse 1s ease-in-out infinite alternate;
 }
 
 .locateButton[data-status="denied"] {
-  color: #a1a1aa;
+  color: var(--control-fg-disabled);
 }
 
 @keyframes locatePulse {
@@ -116,40 +120,14 @@
   }
 }
 
-.followButton {
-  position: absolute;
-  top: 184px;
-  left: 10px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-  color: #333;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease;
-}
-
-.followButton:hover {
-  background: #f4f4f4;
-}
-
 .followButton[aria-pressed="true"] {
-  color: #0284c7;
-  background: #e0f2fe;
+  color: oklch(0.83 0.11 230);
+  background: oklch(0.32 0.07 235 / 0.95);
 }
 
 .followButton[data-waiting="true"] {
-  color: #7a8794;
-  background: #f1f5f9;
+  color: var(--control-fg-muted);
+  background: var(--control-bg);
 }
 
 .layerPanel {
@@ -160,9 +138,11 @@
   margin-top: 4px;
   min-width: 160px;
   padding: 4px 0;
-  background: #fff;
+  background: var(--control-bg);
   border-radius: 6px;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--control-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .layerOption {
@@ -174,11 +154,11 @@
   text-align: left;
   font-size: 14px;
   cursor: pointer;
-  color: #333;
+  color: var(--control-fg);
 }
 
 .layerOption:hover {
-  background: #f4f4f4;
+  background: var(--control-item-hover);
 }
 
 .layerOption[aria-selected="true"] {
@@ -188,7 +168,7 @@
 .layerDivider {
   height: 1px;
   margin: 4px 0;
-  background: #e4e4e7;
+  background: var(--control-border);
 }
 
 .layerToggle {
@@ -202,16 +182,16 @@
   text-align: left;
   font-size: 14px;
   cursor: pointer;
-  color: #333;
+  color: var(--control-fg);
 }
 
 .layerToggle:hover {
-  background: #f4f4f4;
+  background: var(--control-item-hover);
 }
 
 .layerToggleIcon {
   flex-shrink: 0;
-  color: #71717a;
+  color: var(--control-fg-muted);
 }
 
 .layerToggle[aria-pressed="true"] {
@@ -219,7 +199,7 @@
 }
 
 .layerToggle[aria-pressed="true"] .layerToggleIcon {
-  color: #333;
+  color: var(--control-fg);
 }
 
 .layerToggleLabel {
@@ -228,6 +208,39 @@
 
 .layerToggleCheck {
   flex-shrink: 0;
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
+.mapWrapper :global(.maplibregl-ctrl-group:not(:empty)) {
+  background: var(--control-bg);
+  box-shadow: var(--control-shadow);
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
+.mapWrapper :global(.maplibregl-ctrl-group button + button) {
+  border-top-color: var(--control-border);
+}
+
+@media (hover: hover) {
+  /* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
+  .mapWrapper :global(.maplibregl-ctrl-group button:not(:disabled):hover) {
+    background-color: var(--control-item-hover);
+  }
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
+.mapWrapper :global(.maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon) {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e6e6e6' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E");
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
+.mapWrapper :global(.maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon) {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e6e6e6' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E");
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
+.mapWrapper :global(.maplibregl-ctrl button.maplibregl-ctrl-compass .maplibregl-ctrl-icon) {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23e6e6e6' viewBox='0 0 29 29'%3E%3Cpath d='m10.5 14 4-8 4 8z'/%3E%3Cpath fill='%23666' d='m10.5 16 4 8 4-8z'/%3E%3C/svg%3E");
 }
 
 /* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules :global selector */
@@ -332,15 +345,7 @@
     top: 46px;
   }
 
-  .layerSelector {
+  .mapControls {
     top: 154px;
-  }
-
-  .locateButton {
-    top: 192px;
-  }
-
-  .followButton {
-    top: 230px;
   }
 }

@@ -173,15 +173,17 @@ export const MapView = () => {
               <TrainIcons />
             </>
           )}
-          <TileLayerSelector
-            layers={TILE_LAYERS}
-            selected={selectedLayer}
-            onChange={setSelectedLayer}
-            terrainEnabled={terrain3d}
-            onTerrainChange={setTerrain3d}
-          />
-          <UserLocation />
-          <FollowTrainButton />
+          <div className={styles.mapControls}>
+            <UserLocation />
+            <TileLayerSelector
+              layers={TILE_LAYERS}
+              selected={selectedLayer}
+              onChange={setSelectedLayer}
+              terrainEnabled={terrain3d}
+              onTerrainChange={setTerrain3d}
+            />
+            <FollowTrainButton />
+          </div>
         </MapContext.Provider>
       )}
     </div>
